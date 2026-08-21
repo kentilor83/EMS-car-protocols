@@ -1,0 +1,1944 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ============================================================ -->
+    <!-- 🔒 اقدامات امنیتی                                             -->
+    <!-- ============================================================ -->
+    <meta http-equiv="Content-Security-Policy" content="
+        default-src 'self';
+        script-src 'self' 'unsafe-inline';
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data:;
+        font-src 'self';
+        connect-src 'none';
+        frame-ancestors 'none';
+        base-uri 'self';
+        form-action 'self';
+    ">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="referrer" content="no-referrer">
+    
+    <title>الگوریتم کامل احیا AHA 2025 - ابوالفضل قمی</title>
+    
+    <style>
+        /* ============================================================ */
+        /* 🔒 استایل‌های امنیتی                                         */
+        /* ============================================================ */
+        .security-banner {
+            background: rgba(243, 156, 18, 0.1);
+            border-right: 4px solid #f39c12;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .security-banner strong {
+            color: #f39c12;
+        }
+        .security-banner span {
+            color: #ddd;
+            font-size: 13px;
+        }
+        .security-banner .lock-icon {
+            font-size: 20px;
+        }
+        
+        .error-box {
+            background: rgba(231, 76, 60, 0.15);
+            border-right: 4px solid #e74c3c;
+            padding: 15px;
+            border-radius: 8px;
+            color: #e74c3c;
+            text-align: center;
+            font-weight: 700;
+        }
+        
+        .missing-data-box {
+            background: rgba(243, 156, 18, 0.15);
+            border-right: 4px solid #f39c12;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 6px 0;
+        }
+        
+        .conflict-box {
+            background: rgba(231, 76, 60, 0.2);
+            border-right: 4px solid #e74c3c;
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin: 6px 0;
+        }
+
+        /* ============================================================ */
+        /* استایل‌های اصلی پروژه                                        */
+        /* ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a, #1a1a3e, #0d0d2b);
+            min-height: 100vh;
+            padding: 15px;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 28px;
+            padding: 30px 25px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .header .badge-provider {
+            display: inline-block;
+            background: linear-gradient(to right, #f7971e, #ffd200);
+            color: #0a0a1a;
+            padding: 8px 28px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 20px rgba(247, 151, 30, 0.3);
+        }
+
+        .header .badge-supervisor {
+            display: inline-block;
+            background: #1a5276;
+            color: #fff;
+            padding: 6px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(26, 82, 118, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header .badge-supervisor span {
+            color: #ffd200;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            background: linear-gradient(to left, #f7971e, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 8px 0;
+        }
+
+        .header .sub {
+            font-size: 14px;
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .header .sub span {
+            color: #ffd200;
+            font-weight: 700;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #bbb;
+            letter-spacing: 0.3px;
+        }
+
+        input,
+        select {
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+            font-size: 13px;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #f7971e;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 25px rgba(247, 151, 30, 0.15);
+        }
+
+        select option {
+            background: #1a1a3e;
+            color: #fff;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            background: linear-gradient(to right, #f7971e, #ffd200);
+            color: #0a0a1a;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 35px rgba(247, 151, 30, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .result-box {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            overflow-x: auto;
+            direction: rtl;
+        }
+
+        .result-box table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            color: #e8e8e8;
+            direction: rtl;
+        }
+
+        .result-box table th {
+            background: rgba(247, 151, 30, 0.2);
+            color: #ffd200;
+            padding: 10px 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .result-box table td {
+            padding: 8px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            vertical-align: top;
+            line-height: 1.6;
+        }
+
+        .result-box table tr:nth-child(even) td {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .result-box table tr:hover td {
+            background: rgba(247, 151, 30, 0.05);
+        }
+
+        .badge-rhythm {
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-shockable {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        .badge-nonshockable {
+            background: #3498db;
+            color: #fff;
+        }
+
+        .badge-rosc {
+            background: #2ecc71;
+            color: #0a0a1a;
+        }
+
+        .badge-pregnant {
+            background: #8e44ad;
+            color: #fff;
+        }
+
+        .badge-trauma {
+            background: #e67e22;
+            color: #fff;
+        }
+
+        .drug-cell {
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            background: rgba(247, 151, 30, 0.08);
+            padding: 3px 10px;
+            border-radius: 6px;
+            display: inline-block;
+            margin: 2px 0;
+        }
+
+        .cpr-cell {
+            color: #2ecc71;
+        }
+
+        .warning-cell {
+            color: #f39c12;
+        }
+
+        .critical-cell {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        .info-cell {
+            color: #3498db;
+        }
+
+        .loop-indicator {
+            background: rgba(247, 151, 30, 0.15);
+            border-right: 3px solid #ffd200;
+            padding: 6px 12px;
+            border-radius: 4px;
+            margin: 3px 0;
+        }
+
+        .highlight-box {
+            background: rgba(255, 215, 0, 0.05);
+            border-right: 3px solid #ffd200;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin: 4px 0;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .footer-note strong {
+            color: #ffd200;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .container {
+                padding: 18px;
+            }
+            .result-box table {
+                font-size: 11px;
+            }
+            .result-box table th,
+            .result-box table td {
+                padding: 5px 6px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="badge-provider">🧑‍⚕️ ارائه شده توسط: ابوالفضل قمی — کارشناس فوریت‌های پزشکی</div>
+            <div class="badge-supervisor">📋 زیر نظر استاد: <span>دکتر علی مهاجر وطن</span></div>
+            <h1>🆘 الگوریتم پیشرفته احیا AHA 2025</h1>
+            <div class="sub">
+                مطابق با <span>گایدلاین‌های معتبر ۲۰۲۵</span> &nbsp;|&nbsp;مناسب برای تمام گروه‌های سنی &nbsp;|&nbsp; همراه با <span>ارزیابی دوره‌ای</span>
+            </div>
+            <div class="version-badge">نسخه ۴.۰ — با بالاترین سطح امنیت</div>
+        </div>
+
+        <!-- ===== هشدار امنیتی ===== -->
+        <div class="security-banner">
+            <span class="lock-icon">🔒</span>
+            <div>
+                <strong>نکته امنیتی:</strong>
+                <span>این ابزار <strong>هیچ اطلاعاتی</strong> را ذخیره یا ارسال نمی‌کند. 
+                تمام محاسبات در مرورگر شما انجام می‌شود. 
+                لطفاً از وارد کردن اطلاعات شخصی خودداری کنید.</span>
+            </div>
+        </div>
+
+        <!-- ===== FORM ===== -->
+        <div class="form-grid">
+            <div class="form-group">
+                <label>📅 سن (سال)</label>
+                <input type="number" id="age" value="45" min="0" step="0.1">
+            </div>
+
+            <div class="form-group">
+                <label>⚖️ وزن (کیلوگرم)</label>
+                <input type="number" id="weight" value="70" min="1" step="0.5">
+            </div>
+
+            <div class="form-group">
+                <label>👤 جنسیت</label>
+                <select id="gender">
+                    <option value="male">مرد</option>
+                    <option value="female">زن</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>🤰 بارداری</label>
+                <select id="pregnant">
+                    <option value="false">❌ خیر</option>
+                    <option value="true">✅ بله</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>🚑 ترومایی</label>
+                <select id="trauma">
+                    <option value="false">❌ خیر (غیرترومایی)</option>
+                    <option value="true">✅ بله (ترومایی)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>❤️ ریتم قلبی</label>
+                <select id="rhythm">
+                    <option value="VF">فیبریلاسیون بطنی (VF)</option>
+                    <option value="pVT">تاکی‌کاردی بطنی بدون نبض (pVT)</option>
+                    <option value="VT_with_pulse">تاکی‌کاردی بطنی با نبض</option>
+                    <option value="SVT">تاکی‌کاردی فوق‌بطنی (SVT)</option>
+                    <option value="PEA">فعالیت الکتریکی بدون نبض (PEA)</option>
+                    <option value="Asystole">آسیستول</option>
+                    <option value="Bradycardia">برادی‌کاردی</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>🫀 وضعیت نبض مرکزی</label>
+                <select id="pulse">
+                    <option value="true">✅ دارای نبض</option>
+                    <option value="false" selected>❌ بدون نبض</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>🫁 وضعیت تنفس</label>
+                <select id="breath">
+                    <option value="normal">✅ تنفس طبیعی</option>
+                    <option value="agonal">🔄 تنفس آگونال</option>
+                    <option value="absent" selected>❌ بدون تنفس</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>🧠 نمره GCS (۳-۱۵)</label>
+                <input type="number" id="gcs" value="3" min="3" max="15">
+            </div>
+
+            <div class="form-group">
+                <label>🩸 فشار خون سیستولیک</label>
+                <input type="number" id="sbp" value="" placeholder="مثلاً ۹۰" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>🩸 فشار خون دیاستولیک</label>
+                <input type="number" id="dbp" value="" placeholder="مثلاً ۶۰" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>💓 تعداد ضربان قلب</label>
+                <input type="number" id="hr" value="0" placeholder="ضربان در دقیقه" min="0">
+            </div>
+
+            <div class="form-group">
+                <label>🌡️ دمای بدن (سانتی‌گراد)</label>
+                <input type="number" id="temp" value="36.5" step="0.1" placeholder="۳۶.۵">
+            </div>
+
+            <div class="form-group full">
+                <button class="btn" id="runBtn">🚑 اجرای الگوریتم کامل احیا</button>
+            </div>
+        </div>
+
+        <!-- ===== RESULT ===== -->
+        <div class="result-box" id="resultBox">
+            <div style="text-align:center;color:#666;padding:30px 0;">
+                ⏳ منتظر ورود اطلاعات و کلیک روی دکمه...
+            </div>
+        </div>
+
+        <div class="footer-note">
+            <strong>⚠️ توجه:</strong> این ابزار صرفاً برای <strong>آموزش و کمک‌رسانی سریع</strong> طراحی شده و جایگزین تصمیم‌گیری بالینی پزشک متخصص نیست.
+            همیشه با تیم اورژانس (۱۱۵) هماهنگ کنید. | <strong>🔄 چرخه‌های ارزیابی هر ۲ دقیقه</strong>
+            <br>
+            <span style="color:#555;font-size:11px;">منطبق با گایدلاین AHA 2025 | 🔒 تمام داده‌ها محلی پردازش می‌شوند</span>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        // 🔒 اقدامات امنیتی
+        // ================================================================
+
+        // ================================================================
+        // ۱. پاک‌سازی ورودی (Sanitize)
+        // ================================================================
+        function sanitizeInput(value) {
+            if (typeof value !== 'string' && typeof value !== 'number') return value;
+            const str = String(value);
+            return str
+                .replace(/<[^>]*>/g, '')
+                .replace(/[<>]/g, '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#x27;')
+                .replace(/\//g, '&#x2F;');
+        }
+
+        // ================================================================
+        // ۲. محدودیت نرخ درخواست (Rate Limiting)
+        // ================================================================
+        let lastRunTime = 0;
+        const MIN_INTERVAL = 1000;
+
+        // ================================================================
+        // ۳. ثبت خطاها (Error Logging)
+        // ================================================================
+        window.onerror = function(message, source, lineno, colno, error) {
+            console.warn('⚠️ خطا ثبت شد:', {
+                message: message,
+                source: source,
+                line: lineno,
+                column: colno,
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent
+            });
+
+            document.getElementById("resultBox").innerHTML = `
+                <div class="error-box">
+                    ❌ خطا در اجرای الگوریتم: ${sanitizeInput(message)}
+                </div>
+            `;
+            return true;
+        };
+
+        window.addEventListener('unhandledrejection', function(event) {
+            console.error('❌ خطای Promise مدیریت نشده:', event.reason);
+        });
+
+        // ================================================================
+        // ۴. محافظت از DOM
+        // ================================================================
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.type === 'childList' && mutation.addedNodes.length > 0) {
+                    mutation.addedNodes.forEach(node => {
+                        if (node.nodeType === 1 && node.tagName === 'SCRIPT') {
+                            console.warn('⚠️ اسکریپت خارجی شناسایی شد!');
+                            node.remove();
+                        }
+                    });
+                }
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+        // ================================================================
+        // ۵. کلاس الگوریتم کامل احیا
+        // ================================================================
+        class CardiacArrestAlgorithm {
+            constructor() {
+                this.version = "AHA 2025 v4.0";
+                this.patientData = {};
+                this.cycleCount = 0;
+                this.roscAchieved = false;
+                this.isCardiacArrest = false;
+                this.isTachycardia = false;
+                this.conflicts = [];
+                this.missingData = [];
+            }
+
+            determineAgeCategory(age) {
+                if (age < 1) return "neonate";
+                if (age >= 1 && age <= 12) return "child";
+                if (age >= 13 && age <= 18) return "adolescent";
+                if (age >= 19 && age <= 65) return "adult";
+                return "elderly";
+            }
+
+            getCategoryName(cat) {
+                const map = {
+                    "neonate": "نوزاد (کمتر از ۱ سال)",
+                    "child": "کودک (۱ تا ۱۲ سال)",
+                    "adolescent": "نوجوان (۱۳ تا ۱۸ سال)",
+                    "adult": "بزرگسال (۱۹ تا ۶۵ سال)",
+                    "elderly": "سالمند (بالای ۶۵ سال)"
+                };
+                return map[cat] || cat;
+            }
+
+            interpretGCS(gcs) {
+                if (gcs >= 13) return { status: "هوشیار", color: "#2ecc71" };
+                if (gcs >= 9) return { status: "کم‌هوشیار", color: "#f39c12" };
+                if (gcs >= 4) return { status: "بیهوش (نیمه‌هوشیار)", color: "#e67e22" };
+                return { status: "کما (بیهوش عمیق)", color: "#e74c3c" };
+            }
+
+            // ===== بررسی داده‌های缺失 =====
+            checkMissingData(hasPulse, rhythm, sbp, hr, gcs) {
+                const missing = [];
+                const isTachyWithPulse = (rhythm === "SVT" || rhythm === "VT_with_pulse") && hasPulse;
+
+                if (isTachyWithPulse) {
+                    if (!sbp || sbp === 0 || sbp === "") {
+                        missing.push({
+                            field: "فشار خون سیستولیک",
+                            message: "برای تشخیص پایداری همودینامیک در تاکی‌کاردی با نبض، فشار خون سیستولیک الزامی است."
+                        });
+                    }
+                    if (!hr || hr === 0 || hr === "") {
+                        missing.push({
+                            field: "ضربان قلب",
+                            message: "برای تشخیص تاکی‌کاردی، ضربان قلب الزامی است."
+                        });
+                    }
+                }
+
+                if (rhythm === "Bradycardia") {
+                    if (!hr || hr === 0 || hr === "") {
+                        missing.push({
+                            field: "ضربان قلب",
+                            message: "برای تشخیص برادی‌کاردی، ضربان قلب الزامی است."
+                        });
+                    }
+                }
+
+                return missing;
+            }
+
+            // ===== سیستم تشخیص تضاد داده‌ها =====
+            detectConflicts(hasPulse, breath, rhythm, hr, sbp, gcs, pregnant, trauma) {
+                const conflicts = [];
+
+                if (rhythm === "Bradycardia" && hr > 60 && hr > 0) {
+                    conflicts.push({
+                        level: "error",
+                        title: "⚠️ عدم تطابق در ریتم و ضربان قلب",
+                        message: `ریتم انتخابی "برادی‌کاردی" است اما ضربان قلب ${hr} ضربان در دقیقه وارد شده است. برادی‌کاردی به ضربان کمتر از ۶۰ گفته می‌شود.`
+                    });
+                }
+
+                if ((rhythm === "SVT" || rhythm === "VT_with_pulse") && hr < 100 && hr > 0) {
+                    conflicts.push({
+                        level: "error",
+                        title: "⚠️ عدم تطابق در ریتم و ضربان قلب",
+                        message: `ریتم انتخابی "تاکی‌کاردی" است اما ضربان قلب ${hr} ضربان در دقیقه وارد شده است. تاکی‌کاردی به ضربان بیشتر از ۱۰۰ گفته می‌شود.`
+                    });
+                }
+
+                if (gcs <= 8 && sbp > 160 && sbp > 0) {
+                    conflicts.push({
+                        level: "warning",
+                        title: "⚠️ عدم تطابق در سطح هوشیاری و فشار خون",
+                        message: `GCS ${gcs} (کما) با فشار خون ${sbp} میلی‌متر جیوه (فشار خون بالا) همراه است. این ترکیب ممکن است نشان‌دهنده آسیب مغزی یا خونریزی داخل جمجمه باشد.`
+                    });
+                }
+
+                if (gcs <= 8 && sbp < 90 && sbp > 0) {
+                    conflicts.push({
+                        level: "warning",
+                        title: "⚠️ عدم تطابق در سطح هوشیاری و فشار خون",
+                        message: `GCS ${gcs} (کما) با فشار خون ${sbp} میلی‌متر جیوه (هیپوتانسیون) همراه است. این ترکیب ممکن است نشان‌دهنده شوک هیپوولمیک یا سپتیک باشد.`
+                    });
+                }
+
+                if (!hasPulse && (rhythm === "SVT" || rhythm === "VT_with_pulse" || rhythm === "Bradycardia")) {
+                    conflicts.push({
+                        level: "error",
+                        title: "⚠️ عدم تطابق در نبض و ریتم",
+                        message: `ریتم انتخابی "${this.getRhythmName(rhythm)}" یک ریتم با نبض است اما وضعیت نبض "بدون نبض" انتخاب شده است.`
+                    });
+                }
+
+                if (hasPulse && rhythm === "Asystole") {
+                    conflicts.push({
+                        level: "error",
+                        title: "⚠️ عدم تطابق در نبض و ریتم",
+                        message: `ریتم "آسیستول" به معنای عدم فعالیت الکتریکی قلب است و نبض ندارد، اما وضعیت نبض "دارای نبض" انتخاب شده است.`
+                    });
+                }
+
+                if (breath === "normal" && !hasPulse) {
+                    conflicts.push({
+                        level: "warning",
+                        title: "⚠️ عدم تطابق در تنفس و نبض",
+                        message: `تنفس طبیعی است اما بیمار بدون نبض است. در ایست قلبی، تنفس معمولاً آپنه یا آگونال است.`
+                    });
+                }
+
+                if (sbp > 0 && this.patientData.dbp > 0 && sbp <= this.patientData.dbp) {
+                    conflicts.push({
+                        level: "error",
+                        title: "⚠️ عدم تطابق در فشار خون",
+                        message: `فشار خون سیستولیک (${sbp}) باید بیشتر از دیاستولیک (${this.patientData.dbp}) باشد.`
+                    });
+                }
+
+                if (hasPulse && hr === 0) {
+                    conflicts.push({
+                        level: "error",
+                        title: "⚠️ عدم تطابق در نبض و ضربان قلب",
+                        message: `بیمار دارای نبض است اما ضربان قلب ۰ وارد شده است.`
+                    });
+                }
+
+                return conflicts;
+            }
+
+            // ===== تابع اصلی ارزیابی =====
+            assessPatient(age, weight, gender, pregnant, trauma, rhythm, hasPulse, breathStatus, gcs, sbp, dbp, hr,
+                temp) {
+                const hasPulseBool = (hasPulse === "true" || hasPulse === true);
+                const gcsNum = parseInt(gcs) || 3;
+                const isPregnant = (pregnant === "true" || pregnant === true);
+                const isTrauma = (trauma === "true" || trauma === true);
+                const hrNum = parseFloat(hr) || 0;
+                const sbpNum = parseFloat(sbp) || 0;
+                const dbpNum = parseFloat(dbp) || 0;
+
+                this.patientData = {
+                    age: parseFloat(age),
+                    weight: parseFloat(weight),
+                    gender: gender,
+                    pregnant: isPregnant,
+                    trauma: isTrauma,
+                    category: this.determineAgeCategory(parseFloat(age)),
+                    rhythm: rhythm,
+                    hasPulse: hasPulseBool,
+                    breath: breathStatus,
+                    gcs: Math.min(15, Math.max(3, gcsNum)),
+                    sbp: sbpNum,
+                    dbp: dbpNum,
+                    hr: hrNum,
+                    temp: parseFloat(temp) || 36.5
+                };
+
+                this.missingData = this.checkMissingData(hasPulseBool, rhythm, sbpNum, hrNum, gcsNum);
+
+                if (this.missingData.length > 0) {
+                    return this.generateMissingDataReport();
+                }
+
+                this.conflicts = this.detectConflicts(
+                    hasPulseBool,
+                    breathStatus,
+                    rhythm,
+                    hrNum,
+                    sbpNum,
+                    gcsNum,
+                    isPregnant,
+                    isTrauma
+                );
+
+                const hasCriticalConflict = this.conflicts.some(c => c.level === "error");
+
+                if (hasCriticalConflict) {
+                    return this.generateConflictReport();
+                }
+
+                this.isCardiacArrest = !hasPulseBool ||
+                    breathStatus === "absent" ||
+                    breathStatus === "agonal";
+
+                const isTachyRhythm = (rhythm === "VT_with_pulse" || rhythm === "SVT");
+                this.isTachycardia = isTachyRhythm && hasPulseBool && this.patientData.hr > 100;
+
+                this.cycleCount = 0;
+                this.roscAchieved = false;
+                return this.generateFullAlgorithm();
+            }
+
+            // ===== گزارش داده‌های缺失 =====
+            generateMissingDataReport() {
+                let html = `
+                    <div class="missing-data-box">
+                        <span style="display:inline-block;padding:6px 18px;border-radius:30px;font-weight:700;font-size:14px;margin-bottom:10px;background:#f39c12;color:#0a0a1a;">
+                            ⚠️ داده‌های ضروری وارد نشده است
+                        </span>
+                        <br><br>
+                        <div style="text-align:right;">
+                `;
+
+                this.missingData.forEach(item => {
+                    html += `
+                        <div style="background:rgba(243,156,18,0.1);padding:10px 14px;border-radius:8px;border-right:3px solid #f39c12;margin-bottom:8px;">
+                            <strong style="color:#f39c12;">📌 ${item.field}</strong><br>
+                            <span style="color:#ddd;font-size:13px;">${item.message}</span>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                        <div style="margin-top:12px;text-align:center;color:#f39c12;">
+                            ⚠️ لطفاً داده‌های الزامی را وارد کرده و مجدداً امتحان کنید.
+                        </div>
+                    </div>
+                `;
+
+                html += `
+                    <div style="margin-top:15px;padding:12px;background:rgba(255,255,255,0.03);border-radius:8px;text-align:center;color:#888;font-size:12px;">
+                        📋 داده‌های وارد شده: سن=${this.patientData.age} سال | وزن=${this.patientData.weight} کیلوگرم |
+                        ریتم=${this.getRhythmName(this.patientData.rhythm)} | نبض=${this.patientData.hasPulse ? 'دارد' : 'ندارد'} |
+                        GCS=${this.patientData.gcs} | HR=${this.patientData.hr} | SBP=${this.patientData.sbp}
+                    </div>
+                `;
+
+                return html;
+            }
+
+            // ===== تولید گزارش تضادها =====
+            generateConflictReport() {
+                let html = `
+                    <div class="conflict-box">
+                        <span style="display:inline-block;padding:6px 18px;border-radius:30px;font-weight:700;font-size:14px;margin-bottom:10px;background:#e74c3c;color:#fff;">
+                            🚫 خطای عدم تطابق داده‌ها
+                        </span>
+                        <br><br>
+                        <div style="text-align:right;">
+                `;
+
+                this.conflicts.forEach(conflict => {
+                    const icon = conflict.level === "error" ? "❌" : "⚠️";
+                    const color = conflict.level === "error" ? "#e74c3c" : "#f39c12";
+                    html += `
+                        <div style="background:rgba(${conflict.level === 'error' ? '231,76,60' : '243,156,18'},0.1);padding:10px 14px;border-radius:8px;border-right:3px solid ${color};margin-bottom:8px;">
+                            <strong style="color:${color};">${icon} ${conflict.title}</strong><br>
+                            <span style="color:#ddd;font-size:13px;">${conflict.message}</span>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                        <div style="margin-top:12px;text-align:center;color:#f39c12;">
+                            ⚠️ لطفاً داده‌های ورودی را اصلاح کرده و مجدداً امتحان کنید.
+                        </div>
+                    </div>
+                `;
+
+                html += `
+                    <div style="margin-top:15px;padding:12px;background:rgba(255,255,255,0.03);border-radius:8px;text-align:center;color:#888;font-size:12px;">
+                        📋 داده‌های وارد شده: سن=${this.patientData.age} سال | وزن=${this.patientData.weight} کیلوگرم |
+                        ریتم=${this.getRhythmName(this.patientData.rhythm)} | نبض=${this.patientData.hasPulse ? 'دارد' : 'ندارد'} |
+                        GCS=${this.patientData.gcs} | HR=${this.patientData.hr} | SBP=${this.patientData.sbp}
+                    </div>
+                `;
+
+                return html;
+            }
+
+            // ===== نمایش هشدارهای غیر بحرانی =====
+            getWarningNotes() {
+                const warnings = this.conflicts.filter(c => c.level === "warning");
+                if (warnings.length === 0) return '';
+
+                let html = `
+                    <div style="background:rgba(243,156,18,0.1);padding:10px 14px;border-radius:8px;border-right:3px solid #f39c12;margin:6px 0;">
+                        <strong style="color:#f39c12;">⚠️ هشدارهای بالینی:</strong><br>
+                `;
+
+                warnings.forEach(w => {
+                    html += `<span style="color:#ddd;font-size:12px;">• ${w.message}</span><br>`;
+                });
+
+                html += `</div>`;
+                return html;
+            }
+
+            // ===== تولید الگوریتم کامل =====
+            generateFullAlgorithm() {
+                const { category, weight, gender, pregnant, trauma, rhythm, hasPulse, breath, gcs, sbp, dbp, hr,
+                    temp } = this.patientData;
+                const catName = this.getCategoryName(category);
+                const isShockable = (rhythm === "VF" || rhythm === "pVT");
+                const rhythmName = this.getRhythmName(rhythm);
+                const gcsInterpret = this.interpretGCS(gcs);
+
+                let html = '';
+                let steps = [];
+                let stepNum = 1;
+
+                const warningNotes = this.getWarningNotes();
+
+                const initialAssess = this.getInitialAssessment(hasPulse, breath, gcs, sbp, hr);
+                steps.push({
+                    num: stepNum++,
+                    title: "🔍 ارزیابی اولیه (ABC)",
+                    action: initialAssess.action,
+                    detail: initialAssess.detail + (warningNotes ? '<br><br>' + warningNotes : '')
+                });
+
+                let extraInfo = `
+                    <div class="highlight-box">
+                        <strong>📋 اطلاعات تکمیلی بیمار:</strong><br>
+                        • جنسیت: ${gender === 'male' ? 'مرد' : 'زن'}<br>
+                        • بارداری: ${pregnant ? '✅ بله' : '❌ خیر'} ${pregnant ? '<span style="background:#8e44ad;padding:2px 10px;border-radius:30px;font-size:11px;color:#fff;">⚠️ اقدامات ویژه بارداری</span>' : ''}<br>
+                        • تروما: ${trauma ? '✅ بله' : '❌ خیر'} ${trauma ? '<span style="background:#e67e22;padding:2px 10px;border-radius:30px;font-size:11px;color:#fff;">⚠️ پروتکل تروما</span>' : ''}
+                    </div>
+                `;
+
+                if (this.isTachycardia) {
+                    const tachyAlgo = this.getTachycardiaAlgorithm(rhythm, hasPulse, sbp, hr, gcs, pregnant, trauma);
+                    steps.push({
+                        num: stepNum++,
+                        title: "💓 تاکی‌کاردی با نبض",
+                        action: tachyAlgo.action,
+                        detail: tachyAlgo.detail + '<br><br>' + extraInfo
+                    });
+                    if (tachyAlgo.stable) {
+                        const specials = this.getFullSpecialText(category);
+                        if (specials.length > 0) {
+                            steps.push({
+                                num: stepNum++,
+                                title: "⚠️ ملاحظات ویژه سنی",
+                                action: "نکات اختصاصی برای این رده سنی",
+                                detail: specials.map(s => `• ${s}`).join('<br>')
+                            });
+                        }
+                        const pregnancyTraumaNotes = this.getPregnancyTraumaNotes(pregnant, trauma);
+                        if (pregnancyTraumaNotes) {
+                            steps.push({
+                                num: stepNum++,
+                                title: "⚠️ ملاحظات ویژه",
+                                action: pregnancyTraumaNotes.action,
+                                detail: pregnancyTraumaNotes.detail
+                            });
+                        }
+                        html = this.buildTable(steps, catName, weight, rhythmName, hasPulse, sbp, dbp, hr, gcs,
+                            gcsInterpret, gender, pregnant, trauma);
+                        return html;
+                    }
+                }
+
+                if (this.isCardiacArrest) {
+                    steps.push({
+                        num: stepNum++,
+                        title: "🚨 تشخیص ایست قلبی",
+                        action: "🔴 ایست قلبی-تنفسی تأیید شد",
+                        detail: `<span class="critical-cell">⛔ بیمار فاقد علائم حیاتی مناسب است — شروع فوری پروتکل احیا</span><br><br>` +
+                            extraInfo
+                    });
+
+                    steps.push({
+                        num: stepNum++,
+                        title: "🫀 شروع CPR با کیفیت بالا",
+                        action: "⚠️ شروع فوری CPR",
+                        detail: this.getCPRFullText(category, pregnant)
+                    });
+
+                    const rhythmAction = this.getRhythmAction(rhythm, category, pregnant);
+                    steps.push({
+                        num: stepNum++,
+                        title: "⚡ تحلیل ریتم و اقدام",
+                        action: rhythmAction.action,
+                        detail: rhythmAction.detail
+                    });
+
+                    const drugs = this.getFullDrugs(rhythm, category, weight, pregnant);
+                    if (drugs.length > 0) {
+                        steps.push({
+                            num: stepNum++,
+                            title: "💉 تجویز داروها",
+                            action: "داروهای خط اول AHA 2025",
+                            detail: drugs.map(d =>
+                                `<div class="drug-cell">💊 ${d.name}: <strong>${d.dose}</strong> ${d.unit} — ${d.route} (${d.interval})</div>`
+                            ).join('<br>')
+                        });
+                    }
+
+                    steps.push({
+                        num: stepNum++,
+                        title: "🔄 چرخه‌های ارزیابی مجدد",
+                        action: "📋 هر ۲ دقیقه علائم حیاتی را بررسی کنید",
+                        detail: this.getLoopSteps(rhythm, category, weight)
+                    });
+
+                    const roscCheck = this.checkROSC(hasPulse, sbp, hr, gcs);
+                    steps.push({
+                        num: stepNum++,
+                        title: "✅ بررسی ROSC",
+                        action: roscCheck.status,
+                        detail: roscCheck.detail
+                    });
+
+                    if (roscCheck.isROSC) {
+                        steps.push({
+                            num: stepNum++,
+                            title: "🏥 مراقبت‌های پس از ROSC",
+                            action: "🟢 بازگشت گردش خون خودبخودی",
+                            detail: this.getPostROSCDetail(category, pregnant)
+                        });
+                    }
+
+                    steps.push({
+                        num: stepNum++,
+                        title: "🔍 بررسی علل برگشت‌پذیر",
+                        action: "🔄 Hs و Ts — علل قابل درمان ایست قلبی",
+                        detail: this.getReversibleCauses(pregnant, trauma)
+                    });
+
+                } else if (hasPulse && breath === "normal" && gcs >= 13) {
+                    steps.push({
+                        num: stepNum++,
+                        title: "✅ بیمار پایدار است",
+                        action: "🟢 بدون نیاز به CPR",
+                        detail: this.getStablePatientDetail(hasPulse, breath, gcs, sbp, dbp, hr, temp, gcsInterpret) +
+                            '<br><br>' + extraInfo
+                    });
+                } else if (hasPulse && (breath === "agonal" || breath === "absent")) {
+                    steps.push({
+                        num: stepNum++,
+                        title: "🫁 نارسایی تنفسی",
+                        action: "⚠️ بیمار دارای نبض اما تنفس غیرطبیعی",
+                        detail: this.getRespiratoryFailureDetail(breath, gcs, sbp, hr) + '<br><br>' + extraInfo
+                    });
+                }
+
+                const specials = this.getFullSpecialText(category);
+                if (specials.length > 0 && !this.isTachycardia) {
+                    steps.push({
+                        num: stepNum++,
+                        title: "⚠️ ملاحظات ویژه سنی",
+                        action: "نکات اختصاصی برای این رده سنی",
+                        detail: specials.map(s => `• ${s}`).join('<br>')
+                    });
+                }
+
+                const pregnancyTraumaNotes = this.getPregnancyTraumaNotes(pregnant, trauma);
+                if (pregnancyTraumaNotes && !this.isTachycardia) {
+                    steps.push({
+                        num: stepNum++,
+                        title: "⚠️ ملاحظات ویژه",
+                        action: pregnancyTraumaNotes.action,
+                        detail: pregnancyTraumaNotes.detail
+                    });
+                }
+
+                html = this.buildTable(steps, catName, weight, rhythmName, hasPulse, sbp, dbp, hr, gcs, gcsInterpret,
+                    gender, pregnant, trauma);
+
+                return html;
+            }
+
+            // ===== ساخت جدول =====
+            buildTable(steps, catName, weight, rhythmName, hasPulse, sbp, dbp, hr, gcs, gcsInterpret, gender, pregnant,
+                trauma) {
+                let html = `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width:5%;">#</th>
+                                <th style="width:16%;">مرحله</th>
+                                <th style="width:29%;">اقدام</th>
+                                <th style="width:50%;">جزئیات / دستورالعمل</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                steps.forEach(step => {
+                    html += `
+                        <tr>
+                            <td style="text-align:center;font-weight:800;color:#ffd200;">${step.num}</td>
+                            <td><strong>${step.title}</strong></td>
+                            <td>${step.action}</td>
+                            <td>${step.detail}</td>
+                        </tr>
+                    `;
+                });
+
+                let statusText = '';
+                if (this.isCardiacArrest) {
+                    statusText = '<span style="color:#e74c3c;font-weight:700;">🔴 ایست قلبی</span>';
+                } else if (this.isTachycardia) {
+                    statusText = '<span style="color:#f39c12;font-weight:700;">🟡 تاکی‌کاردی با نبض</span>';
+                } else if (hasPulse && gcs >= 13) {
+                    statusText = '<span style="color:#2ecc71;font-weight:700;">🟢 پایدار</span>';
+                } else {
+                    statusText = '<span style="color:#f39c12;font-weight:700;">🟡 نیاز به بررسی بیشتر</span>';
+                }
+
+                const genderText = gender === 'male' ? 'مرد' : 'زن';
+
+                html += `
+                    <tr style="background:rgba(247,151,30,0.08);">
+                        <td colspan="4" style="text-align:center;font-weight:700;color:#ffd200;font-size:13px;">
+                            📋 خلاصه اطلاعات بیمار: 
+                            ${catName} | ${genderText} | وزن: ${weight} کیلوگرم | سن: ${this.patientData.age} سال | 
+                            ${pregnant ? '🤰 باردار' : ''} ${trauma ? '🚑 ترومایی' : ''} |
+                            ریتم: ${rhythmName} | ${hasPulse ? '✅ دارای نبض' : '❌ بدون نبض'} | 
+                            GCS: ${gcs} (${gcsInterpret.status}) | 
+                            فشار خون: ${sbp || 'نامشخص'}/${dbp || 'نامشخص'} میلی‌متر جیوه | 
+                            ضربان قلب: ${hr || 'نامشخص'} ضربان در دقیقه
+                            | وضعیت: ${statusText}
+                            ${this.roscAchieved ? ' | 🟢 ROSC احراز شد' : ''}
+                        </td>
+                    </tr>
+                `;
+
+                html += `
+                        </tbody>
+                    </table>
+                    <div style="margin-top:15px;text-align:center;font-size:13px;color:#888;border-top:1px solid rgba(255,255,255,0.05);padding-top:12px;">
+                        ✅ الگوریتم مطابق <strong style="color:#ffd200;">گایدلاین AHA 2025</strong> تکمیل شد.
+                        ${this.isCardiacArrest && !this.roscAchieved ? ' 🔄 ادامه CPR و ارزیابی مجدد هر ۲ دقیقه' : ''}
+                        ${this.roscAchieved ? ' 🟢 بیمار به گردش خون خودبخودی بازگشته است' : ''}
+                        ${!this.isCardiacArrest && !this.isTachycardia ? ' 🟢 بیمار پایدار است — ادامه مانیتورینگ' : ''}
+                        ${this.isTachycardia ? ' 🟡 مدیریت تاکی‌کاردی بر اساس پایداری همودینامیک' : ''}
+                        ${pregnant ? ' 🤰 توجه ویژه به پروتکل احیا در بارداری' : ''}
+                        ${trauma ? ' 🚑 توجه ویژه به پروتکل تروما' : ''}
+                        <br>
+                        <span style="color:#555;font-size:11px;">🔒 تمام داده‌ها محلی پردازش شدند — هیچ اطلاعاتی ذخیره نشد</span>
+                    </div>
+                `;
+
+                return html;
+            }
+
+            // ===== ارزیابی اولیه =====
+            getInitialAssessment(hasPulse, breath, gcs, sbp, hr) {
+                let action = '';
+                let detail = '';
+                const gcsStatus = this.interpretGCS(gcs);
+
+                if (!hasPulse && (breath === "absent" || breath === "agonal")) {
+                    action = "🚨 ایست قلبی-تنفسی کامل — فعال‌سازی اورژانس";
+                    detail = `
+                        <span class="critical-cell">🔴 ایست قلبی-تنفسی تأیید شد</span><br>
+                        • نبض مرکزی: ❌ غیرقابل لمس<br>
+                        • تنفس: ${breath === 'absent' ? '❌ آپنه' : '🔄 آگونال'}<br>
+                        • GCS: ${gcs} (${gcsStatus.status})<br>
+                        <span style="color:#ffd200;font-weight:700;">➡️ شروع فوری پروتکل احیا</span>
+                    `;
+                } else if (!hasPulse) {
+                    action = "🚨 بدون نبض — شروع CPR";
+                    detail = `
+                        <span class="critical-cell">🔴 بیمار بدون نبض مرکزی است</span><br>
+                        • نبض مرکزی: ❌ غیرقابل لمس<br>
+                        • تنفس: ${breath === 'normal' ? '✅ طبیعی' : breath === 'agonal' ? '🔄 آگونال' : '❌ آپنه'}<br>
+                        • GCS: ${gcs} (${gcsStatus.status})<br>
+                        <span style="color:#ffd200;font-weight:700;">➡️ شروع فوری CPR</span>
+                    `;
+                } else if (breath === "absent" || breath === "agonal") {
+                    action = "🚨 تنفس غیرطبیعی — شروع تهویه";
+                    detail = `
+                        <span class="critical-cell">🔴 نارسایی تنفسی</span><br>
+                        • نبض مرکزی: ✅ قابل لمس<br>
+                        • تنفس: ${breath === 'absent' ? '❌ آپنه' : '🔄 آگونال'}<br>
+                        • GCS: ${gcs} (${gcsStatus.status})<br>
+                        <span style="color:#ffd200;font-weight:700;">➡️ شروع تهویه با کیسه و ماسک</span>
+                    `;
+                } else {
+                    action = "✅ بیمار پایدار است";
+                    detail = `
+                        <span style="color:#2ecc71;font-weight:700;">🟢 بیمار دارای علائم حیاتی مناسب است</span><br>
+                        • نبض مرکزی: ✅ قابل لمس<br>
+                        • تنفس: ✅ طبیعی<br>
+                        • GCS: ${gcs} (${gcsStatus.status})<br>
+                        ${sbp > 0 ? `• فشار خون: ${sbp} میلی‌متر جیوه` : ''}<br>
+                        ${hr > 0 ? `• ضربان قلب: ${hr} ضربان در دقیقه` : ''}<br>
+                        <span style="color:#f39c12;">➡️ ادامه مانیتورینگ و بررسی علت اصلی</span>
+                    `;
+                }
+
+                return { action, detail };
+            }
+
+            // ===== الگوریتم تاکی‌کاردی با نبض =====
+            getTachycardiaAlgorithm(rhythm, hasPulse, sbp, hr, gcs, pregnant, trauma) {
+                if (!sbp || sbp === 0) {
+                    return {
+                        action: "⚠️ اطلاعات ناقص — فشار خون وارد نشده است",
+                        detail: `
+                            <span class="warning-cell">⚠️ برای تشخیص پایداری همودینامیک در تاکی‌کاردی با نبض، فشار خون سیستولیک الزامی است.</span><br>
+                            • لطفاً فشار خون را وارد کرده و مجدداً امتحان کنید.<br>
+                            • در صورت عدم دسترسی به فشار خون، بیمار را بر اساس علائم بالینی دیگر ارزیابی کنید.
+                        `,
+                        stable: false
+                    };
+                }
+
+                const isUnstable = (sbp < 90) || (gcs < 13);
+                const isSVT = (rhythm === "SVT");
+                const isVT = (rhythm === "VT_with_pulse");
+
+                let action = '';
+                let detail = '';
+                let stable = false;
+
+                let pregnancyNote = '';
+                if (pregnant) {
+                    pregnancyNote = `
+                        <br><br>
+                        <span style="background:#8e44ad;display:inline-block;padding:4px 14px;border-radius:30px;font-weight:700;color:#fff;">
+                            🤰 توجه: بیمار باردار است
+                        </span><br>
+                        • <strong>مانورهای واگال:</strong> در بارداری با احتیاط انجام شود<br>
+                        • <strong>داروها:</strong> آدنوزین در بارداری بی‌خطر است (گروه C)<br>
+                        • <strong>کاردیوورژن:</strong> در صورت ناپایداری، با انرژی استاندارد انجام شود<br>
+                        • <strong>پوزیشن:</strong> بیمار را به سمت چپ متمایل کنید (تilt چپ رحمی)
+                    `;
+                }
+
+                if (isUnstable) {
+                    action = "⚡ تاکی‌کاردی ناپایدار — کاردیوورژن فوری";
+                    detail = `
+                        <span class="critical-cell">🔴 بیمار ناپایدار است:</span><br>
+                        • فشار خون سیستولیک: <strong>${sbp} میلی‌متر جیوه</strong> (کمتر از ۹۰)<br>
+                        • GCS: ${gcs} (کمتر از ۱۳)<br>
+                        <span style="color:#ffd200;font-weight:700;">➡️ کاردیوورژن هماهنگ فوری:</span><br>
+                        • ${isSVT ? 'SVT: ۵۰-۱۰۰ ژول (بای‌فازیک)' : 'VT: ۱۰۰ ژول (بای‌فازیک)'}<br>
+                        • در صورت عدم پاسخ: افزایش انرژی و تکرار<br>
+                        • پس از کاردیوورژن: بررسی مجدد ریتم و علائم حیاتی
+                        ${pregnancyNote}
+                        ${trauma ? '<br><br><span style="background:#e67e22;display:inline-block;padding:4px 14px;border-radius:30px;font-weight:700;color:#fff;">🚑 توجه: بیمار ترومایی است — بررسی همزمان تروما</span>' : ''}
+                    `;
+                    stable = false;
+                } else {
+                    stable = true;
+                    if (isSVT) {
+                        action = "🔄 تاکی‌کاردی فوق‌بطنی پایدار (SVT)";
+                        detail = `
+                            <span style="color:#2ecc71;font-weight:700;">🟢 بیمار پایدار است</span><br>
+                            <strong>📋 مدیریت SVT پایدار:</strong><br>
+                            • <span class="info-cell">مانورهای واگال:</span> ماساژ سینوس کاروتید، والسالوا<br>
+                            • <span class="info-cell">داروهای خط اول:</span> آدنوزین ۶ میلی‌گرم IV (دوز اول) / ۱۲ میلی‌گرم (دوز دوم)<br>
+                            • <span class="info-cell">جایگزین:</span> وراپامیل ۲.۵-۵ میلی‌گرم IV (در صورت عدم پاسخ به آدنوزین)<br>
+                            • <span class="warning-cell">در صورت عدم پاسخ:</span> کاردیوورژن هماهنگ با ۵۰-۱۰۰ ژول
+                            ${pregnancyNote}
+                            ${trauma ? '<br><br><span style="background:#e67e22;display:inline-block;padding:4px 14px;border-radius:30px;font-weight:700;color:#fff;">🚑 توجه: بیمار ترومایی است — بررسی همزمان تروما</span>' : ''}
+                        `;
+                    } else if (isVT) {
+                        action = "🔄 تاکی‌کاردی بطنی پایدار (VT)";
+                        detail = `
+                            <span style="color:#2ecc71;font-weight:700;">🟢 بیمار پایدار است</span><br>
+                            <strong>📋 مدیریت VT پایدار:</strong><br>
+                            • <span class="info-cell">داروی خط اول:</span> آمیودارون ۱۵۰ میلی‌گرم IV (تزریق آهسته طی ۱۰ دقیقه)<br>
+                            • <span class="info-cell">جایگزین:</span> لیدوکائین ۱-۱.۵ میلی‌گرم بر کیلوگرم IV<br>
+                            • <span class="warning-cell">در صورت عدم پاسخ یا بدتر شدن:</span> کاردیوورژن هماهنگ با ۱۰۰ ژول<br>
+                            • <span class="critical-cell">توجه:</span> در صورت بروز بی‌نظمی همودینامیک، کاردیوورژن فوری
+                            ${pregnancyNote}
+                            ${trauma ? '<br><br><span style="background:#e67e22;display:inline-block;padding:4px 14px;border-radius:30px;font-weight:700;color:#fff;">🚑 توجه: بیمار ترومایی است — بررسی همزمان تروما</span>' : ''}
+                        `;
+                    }
+                }
+
+                return { action, detail, stable };
+            }
+
+            // ===== بیمار پایدار =====
+            getStablePatientDetail(hasPulse, breath, gcs, sbp, dbp, hr, temp, gcsInterpret) {
+                return `
+                    <span style="color:#2ecc71;font-weight:700;">🟢 بیمار پایدار است — بدون نیاز به CPR</span><br>
+                    • نبض مرکزی: ✅ قابل لمس<br>
+                    • تنفس: ✅ طبیعی<br>
+                    • GCS: ${gcs} (${gcsInterpret.status})<br>
+                    • فشار خون: ${sbp || 'نامشخص'}/${dbp || 'نامشخص'} میلی‌متر جیوه<br>
+                    • ضربان قلب: ${hr || 'نامشخص'} ضربان در دقیقه<br>
+                    • دمای بدن: ${temp || 'نامشخص'} درجه سانتی‌گراد<br>
+                    <span style="color:#f39c12;font-weight:700;">➡️ اقدامات:</span><br>
+                    • ادامه مانیتورینگ علائم حیاتی<br>
+                    • بررسی علت اصلی (ECG، آزمایشات، تصویربرداری)<br>
+                    • اکسیژن درمانی در صورت نیاز (SpO2 > 94%)<br>
+                    • در صورت نیاز به درمان، طبق پروتکل تخصصی اقدام شود
+                `;
+            }
+
+            // ===== نارسایی تنفسی =====
+            getRespiratoryFailureDetail(breath, gcs, sbp, hr) {
+                return `
+                    <span class="critical-cell">⚠️ نارسایی تنفسی — نیاز به تهویه</span><br>
+                    • نبض مرکزی: ✅ قابل لمس<br>
+                    • تنفس: ${breath === 'absent' ? '❌ آپنه' : '🔄 آگونال'}<br>
+                    • GCS: ${gcs}<br>
+                    <span style="color:#ffd200;font-weight:700;">➡️ اقدامات فوری:</span><br>
+                    • باز کردن راه هوایی (مناور یا لوله‌گذاری)<br>
+                    • تهویه با کیسه و ماسک با FiO2 100%<br>
+                    • بررسی علت (افیون، سکته، تروما و غیره)<br>
+                    • در صورت بروز ایست قلبی، شروع CPR
+                `;
+            }
+
+            // ===== CPR کامل =====
+            getCPRFullText(category, pregnant) {
+                let baseText = '';
+                switch (category) {
+                    case "neonate":
+                        baseText = `
+                            🔹 نسبت فشردگی به تنفس: <strong>۳:۱</strong><br>
+                            🔹 عمق فشردگی: یک‌سوم قطر قفسه سینه (حدود ۴ سانتی‌متر)<br>
+                            🔹 سرعت: <strong>۱۰۰ تا ۱۲۰</strong> در دقیقه<br>
+                            🔹 روش: دو انگشت یا تکنیک شست‌ها<br>
+                            🔹 حجم تنفس: ۸ تا ۱۰ تنفس در دقیقه<br>
+                            🔹 تعویض فرد انجام‌دهنده: هر ۲ دقیقه
+                        `;
+                        break;
+                    case "child":
+                        baseText = `
+                            🔹 نسبت فشردگی به تنفس: <strong>۱۵:۲</strong> (یک نفر) یا <strong>۳۰:۲</strong> (دو نفر)<br>
+                            🔹 عمق فشردگی: یک‌سوم قطر قفسه سینه (حدود ۵ سانتی‌متر)<br>
+                            🔹 سرعت: <strong>۱۰۰ تا ۱۲۰</strong> در دقیقه<br>
+                            🔹 استفاده از یک یا دو دست<br>
+                            🔹 حجم تنفس: ۱۰ تا ۱۲ تنفس در دقیقه<br>
+                            🔹 تعویض فرد انجام‌دهنده: هر ۲ دقیقه
+                        `;
+                        break;
+                    default:
+                        baseText = `
+                            🔹 نسبت فشردگی به تنفس: <strong>۳۰:۲</strong><br>
+                            🔹 عمق فشردگی: حداقل <strong>۵ تا ۶</strong> سانتی‌متر<br>
+                            🔹 سرعت: <strong>۱۰۰ تا ۱۲۰</strong> در دقیقه<br>
+                            🔹 اجازه دهید قفسه سینه کامل بازگردد<br>
+                            🔹 حجم تنفس: ۱۰ تنفس در دقیقه (با راه هوایی پیشرفته)<br>
+                            🔹 تعویض فرد انجام‌دهنده: هر ۲ دقیقه
+                        `;
+                }
+
+                if (pregnant) {
+                    baseText += `
+                        <br><br>
+                        <span style="background:#8e44ad;display:inline-block;padding:4px 14px;border-radius:30px;font-weight:700;color:#fff;">
+                            🤰 نکات ویژه احیا در بارداری:
+                        </span><br>
+                        • <strong>پوزیشن:</strong> بیمار را به سمت چپ متمایل کنید (حداقل ۱۵-۳۰ درجه)<br>
+                        • <strong>فشردگی قفسه سینه:</strong> ۲-۳ سانتی‌متر بالاتر از محل استاندارد (به دلیل جابه‌جایی رحم)<br>
+                        • <strong>لوله‌گذاری:</strong> لوله سایز کوچکتر (۶-۷) به دلیل ادم راه هوایی<br>
+                        • <strong>تهویه:</strong> ممکن است نیاز به تهویه بیشتر باشد (افزایش فشار داخل شکمی)<br>
+                        • <strong>سزارین اورژانس:</strong> در صورت عدم پاسخ به احیا پس از ۴ دقیقه، سزارین در نظر گرفته شود
+                    `;
+                }
+
+                return `<span class="cpr-cell">${baseText}</span>`;
+            }
+
+            // ===== ریتم و اقدام =====
+            getRhythmName(rhythm) {
+                const map = {
+                    "VF": "فیبریلاسیون بطنی",
+                    "pVT": "تاکی‌کاردی بطنی بدون نبض",
+                    "VT_with_pulse": "تاکی‌کاردی بطنی با نبض",
+                    "SVT": "تاکی‌کاردی فوق‌بطنی",
+                    "PEA": "فعالیت الکتریکی بدون نبض",
+                    "Asystole": "آسیستول",
+                    "Bradycardia": "برادی‌کاردی"
+                };
+                return map[rhythm] || rhythm;
+            }
+
+            getRhythmAction(rhythm, category, pregnant) {
+                const isShockable = (rhythm === "VF" || rhythm === "pVT");
+                const energy = this.getDefibEnergy(category, pregnant);
+
+                if (isShockable) {
+                    let pregnancyNote = '';
+                    if (pregnant) {
+                        pregnancyNote = `
+                            <br><br>
+                            <span style="color:#8e44ad;">🤰 در بارداری:</span><br>
+                            • انرژی دفیبریلاسیون استاندارد است<br>
+                            • پدها را در موقعیت قدامی-جانبی قرار دهید (جلوگیری از تداخل با رحم)<br>
+                            • پس از شوک، بلافاصله CPR را با بیمار در تilt چپ ادامه دهید
+                        `;
+                    }
+                    return {
+                        action: `⚡ ریتم شوک‌پذیر — دفیبریلاسیون فوری`,
+                        detail: `
+                            <span class="critical-cell">🔴 دفیبریلاسیون فوری:</span><br>
+                            • انرژی: ${energy}<br>
+                            • موقعیت پدها: قدامی-جانبی (بزرگسالان) / قدامی-خلفی (کودکان)<br>
+                            • پس از شوک: بلافاصله CPR را به مدت ۲ دقیقه ادامه دهید<br>
+                            • سپس دوباره ریتم را بررسی کنید<br>
+                            • در صورت ادامه VF/pVT: شوک مجدد با انرژی افزایشی
+                            ${pregnancyNote}
+                        `
+                    };
+                } else {
+                    return {
+                        action: `🔄 ریتم غیرشوک‌پذیر — ادامه CPR و تجویز داروها`,
+                        detail: `
+                            <span class="warning-cell">🔄 اقدامات:</span><br>
+                            • ادامه CPR با کیفیت بالا<br>
+                            • تجویز اپی‌نفرین هر ۳ تا ۵ دقیقه<br>
+                            • بررسی و درمان علل برگشت‌پذیر (Hs و Ts)<br>
+                            • ارزیابی مجدد ریتم هر ۲ دقیقه<br>
+                            ${rhythm === "PEA" ? '• بررسی علل PEA: هیپوولمی، هیپوکسی، تامپوناد، پنوموتوراکس، اسیدوز، هیپوکالمی/هیپرکالمی' : ''}
+                            ${rhythm === "Asystole" ? '• تأیید آسیستول در دو لید مختلف' : ''}
+                            ${pregnant ? '<br><span style="color:#8e44ad;">🤰 در بارداری:</span> به تilt چپ رحمی و آمادگی برای سزارین اورژانس توجه شود' : ''}
+                        `
+                    };
+                }
+            }
+
+            getDefibEnergy(category, pregnant) {
+                if (category === "neonate" || category === "child") {
+                    return "۲ ژول بر کیلوگرم (دوز اول) / ۴ ژول بر کیلوگرم (دوز دوم)";
+                }
+                if (pregnant) {
+                    return "۱۲۰-۲۰۰ ژول (بای‌فازیک) — انرژی استاندارد برای بارداری";
+                }
+                return "۱۲۰ تا ۲۰۰ ژول (دستگاه بای‌فازیک) یا ۳۶۰ ژول (دستگاه مونوفازیک)";
+            }
+
+            // ===== داروهای کامل =====
+            getFullDrugs(rhythm, category, weight, pregnant) {
+                const drugs = [];
+                const isShockable = (rhythm === "VF" || rhythm === "pVT");
+
+                let epiDose, epiUnit;
+                if (category === "neonate" || category === "child" || category === "adolescent") {
+                    epiDose = (0.01 * weight).toFixed(2);
+                    epiUnit = "میلی‌گرم بر کیلوگرم (حداکثر ۱ میلی‌گرم)";
+                } else {
+                    epiDose = "۱";
+                    epiUnit = "میلی‌گرم (دوز استاندارد)";
+                }
+                drugs.push({
+                    name: "اپی‌نفرین",
+                    dose: epiDose,
+                    unit: epiUnit,
+                    route: "داخل وریدی / داخل استخوانی",
+                    interval: "هر ۳ تا ۵ دقیقه"
+                });
+
+                if (isShockable) {
+                    let amioDose, amioUnit;
+                    if (category === "neonate" || category === "child" || category === "adolescent") {
+                        amioDose = (5 * weight).toFixed(0);
+                        amioUnit = "میلی‌گرم بر کیلوگرم (حداکثر ۳۰۰ میلی‌گرم)";
+                    } else {
+                        amioDose = "۳۰۰ (دوز اول) / ۱۵۰ (دوز دوم)";
+                        amioUnit = "میلی‌گرم";
+                    }
+                    drugs.push({
+                        name: "آمیودارون",
+                        dose: amioDose,
+                        unit: amioUnit,
+                        route: "داخل وریدی / داخل استخوانی",
+                        interval: "دوز اول و سپس دوم (در صورت لزوم)"
+                    });
+                }
+
+                if (isShockable) {
+                    let lidoDose;
+                    if (category === "neonate" || category === "child" || category === "adolescent") {
+                        lidoDose = (1 * weight).toFixed(0) + " میلی‌گرم بر کیلوگرم";
+                    } else {
+                        lidoDose = "۱ تا ۱.۵ میلی‌گرم بر کیلوگرم (حداکثر ۱۰۰ میلی‌گرم)";
+                    }
+                    drugs.push({
+                        name: "لیدوکائین (جایگزین)",
+                        dose: lidoDose,
+                        unit: "",
+                        route: "داخل وریدی / داخل استخوانی",
+                        interval: "در صورت عدم پاسخ به آمیودارون"
+                    });
+                }
+
+                if (rhythm === "PEA" || rhythm === "Bradycardia") {
+                    let atropineDose;
+                    if (category === "neonate" || category === "child") {
+                        atropineDose = (0.02 * weight).toFixed(2) + " میلی‌گرم بر کیلوگرم";
+                    } else {
+                        atropineDose = "۰.۵ میلی‌گرم (حداکثر ۳ میلی‌گرم)";
+                    }
+                    drugs.push({
+                        name: "آتروپین (در برادی‌کاردی)",
+                        dose: atropineDose,
+                        unit: "",
+                        route: "داخل وریدی / داخل استخوانی",
+                        interval: "در صورت نیاز، هر ۳ تا ۵ دقیقه تکرار"
+                    });
+                }
+
+                if (rhythm === "pVT" || rhythm === "VF") {
+                    let magDose;
+                    if (category === "neonate" || category === "child" || category === "adolescent") {
+                        magDose = (25 * weight / 1000).toFixed(2) + " گرم (۲۵-۵۰ میلی‌گرم بر کیلوگرم)";
+                    } else {
+                        magDose = "۲ گرم (دوز استاندارد)";
+                    }
+                    drugs.push({
+                        name: "منیزیم سولفات (در torsades)",
+                        dose: magDose,
+                        unit: "",
+                        route: "داخل وریدی",
+                        interval: "تزریق آهسته طی ۱-۲ دقیقه"
+                    });
+                }
+
+                return drugs;
+            }
+
+            // ===== چرخه‌های ارزیابی مجدد =====
+            getLoopSteps(rhythm, category, weight) {
+                const isShockable = (rhythm === "VF" || rhythm === "pVT");
+
+                let loopHtml = `
+                    <div class="loop-indicator">
+                        <strong>🔄 چرخه‌های ۲ دقیقه‌ای:</strong><br>
+                        <span style="color:#ffd200;">هر ۲ دقیقه علائم حیاتی و ریتم را مجدداً ارزیابی کنید</span>
+                    </div>
+                    <br>
+                    <strong>📋 اقدامات در هر چرخه:</strong><br>
+                    <span class="cpr-cell">• ادامه CPR با کیفیت بالا (۱۰۰ تا ۱۲۰ فشردگی در دقیقه)</span><br>
+                    <span class="cpr-cell">• تعویض فرد انجام‌دهنده CPR هر ۲ دقیقه (برای جلوگیری از خستگی)</span><br>
+                    <span class="warning-cell">• بررسی ریتم قلبی (در صورت وجود مانیتور)</span><br>
+                `;
+
+                if (isShockable) {
+                    loopHtml += `
+                        <span class="critical-cell">• در صورت ادامه VF یا pVT: شوک مجدد با همان انرژی یا افزایشی</span><br>
+                        <span class="critical-cell">• پس از هر شوک: بلافاصله ۲ دقیقه CPR ادامه دهید</span><br>
+                    `;
+                }
+
+                loopHtml += `
+                    <span style="color:#3498db;">• بررسی نبض مرکزی (کاروتید یا فمورال) پس از هر ۲ دقیقه</span><br>
+                    <span style="color:#3498db;">• بررسی تنفس خودبه‌خودی</span><br>
+                    <span style="color:#f39c12;">• بررسی فشار خون (در صورت امکان)</span><br>
+                    <span style="color:#f39c12;">• بررسی اشباع اکسیژن و CO2 انتهای بازدمی (در صورت وجود)</span><br>
+                    <span style="color:#f39c12;">• بررسی GCS و مردمک‌ها</span><br>
+                    <br>
+                    <div class="loop-indicator" style="border-right-color:#2ecc71;">
+                        <strong>⏱️ زمان‌بندی دقیق:</strong><br>
+                        • ۰ تا ۲ دقیقه: CPR + شوک (در صورت لزوم)<br>
+                        • ۲ دقیقه: بررسی ریتم و نبض<br>
+                        • ۲ تا ۴ دقیقه: CPR + داروها (اپی‌نفرین)<br>
+                        • ۴ دقیقه: بررسی مجدد ریتم و نبض<br>
+                        • ۴ تا ۶ دقیقه: CPR + شوک مجدد (در صورت لزوم)<br>
+                        • ۶ دقیقه: بررسی مجدد... <strong style="color:#ffd200;">ادامه تا ROSC یا انتقال</strong>
+                    </div>
+                `;
+
+                return loopHtml;
+            }
+
+            // ===== بررسی ROSC =====
+            checkROSC(hasPulse, sbp, hr, gcs) {
+                let isROSC = false;
+                let status = '';
+                let detail = '';
+
+                if (hasPulse && sbp > 90 && hr >= 60 && hr <= 100) {
+                    isROSC = true;
+                    this.roscAchieved = true;
+                    status = '🟢 ROSC احراز شد!';
+                    detail = `
+                        <span style="background:#2ecc71;display:inline-block;padding:4px 16px;border-radius:30px;font-weight:700;color:#0a0a1a;">
+                            ✅ بازگشت گردش خون خودبخودی
+                        </span><br>
+                        • نبض مرکزی: <strong>✅ قابل لمس</strong><br>
+                        • فشار خون سیستولیک: <strong>${sbp} میلی‌متر جیوه</strong> (نرمال > ۹۰)<br>
+                        • ضربان قلب: <strong>${hr} ضربان در دقیقه</strong> (نرمال ۶۰ تا ۱۰۰)<br>
+                        • GCS: ${gcs}<br>
+                        <span style="color:#2ecc71;font-weight:700;">➡️ شروع مراقبت‌های پس از ROSC</span>
+                    `;
+                } else if (hasPulse) {
+                    status = '🟡 نبض وجود دارد اما علائم حیاتی ناپایدار';
+                    detail = `
+                        <span class="warning-cell">⚠️ بیمار دارای نبض است اما:</span><br>
+                        ${sbp < 90 ? '• فشار خون: <strong style="color:#e74c3c;">هیپوتانسیون</strong> (نیاز به مایعات/اینوتروپ)<br>' : ''}
+                        ${hr > 100 ? '• تاکی‌کاردی: <strong style="color:#e74c3c;">نیاز به بررسی علت</strong><br>' : ''}
+                        ${hr < 60 ? '• برادی‌کاردی: <strong style="color:#e74c3c;">نیاز به آتروپین/پیس‌میکر</strong><br>' : ''}
+                        ${gcs < 13 ? '• کاهش سطح هوشیاری: <strong style="color:#e74c3c;">نیاز به بررسی علت</strong><br>' : ''}
+                        • ادامه مانیتورینگ دقیق
+                    `;
+                } else {
+                    status = '🔴 بدون ROSC — ادامه CPR';
+                    detail = `
+                        <span class="critical-cell">❌ هنوز گردش خون خودبخودی بازنگشته است</span><br>
+                        • ادامه CPR با کیفیت بالا<br>
+                        • تجویز داروها طبق پروتکل<br>
+                        • بررسی و رفع علل برگشت‌پذیر (Hs و Ts)<br>
+                        • آمادگی برای انتقال به مرکز درمانی<br>
+                        • در صورت ادامه ایست به مدت ۲۰ دقیقه، بررسی اندیکاسیون خاتمه احیا
+                    `;
+                }
+
+                return { isROSC, status, detail };
+            }
+
+            // ===== مراقبت‌های پس از ROSC =====
+            getPostROSCDetail(category, pregnant) {
+                let baseText = `
+                    <span style="color:#2ecc71;font-weight:700;">🏥 مراقبت‌های فوری پس از ROSC:</span><br>
+                    • <strong>راه هوایی:</strong> لوله‌گذاری تراشه (اگر هنوز انجام نشده)<br>
+                    • <strong>تنفس:</strong> تنظیم FiO2 برای SpO2 ۹۴ تا ۹۸ درصد<br>
+                    • <strong>همودینامیک:</strong> حفظ فشار خون سیستولیک بیشتر از ۹۰ میلی‌متر جیوه<br>
+                    • <strong>مایعات:</strong> بولوس نرمال سالین یا رینگر در صورت هیپوتانسیون<br>
+                    • <strong>داروها:</strong> شروع اینوتروپ (دوپامین/نوراپی‌نفرین) در صورت نیاز<br>
+                    • <strong>ECG:</strong> انجام نوار قلب ۱۲ لید فوری<br>
+                    • <strong>هیپوترمی درمانی:</strong> در صورت GCS < 8، دمای ۳۲ تا ۳۶ درجه سانتی‌گراد<br>
+                    • <strong>کنترل قند خون:</strong> هدف ۱۴۰ تا ۱۸۰ میلی‌گرم بر دسی‌لیتر<br>
+                    • <strong>انتقال:</strong> به آی‌سی‌یو یا بخش مراقبت‌های ویژه قلبی<br>
+                    • <strong>علت‌یابی:</strong> آنژیوگرافی اورژانس در صورت suspect سکته قلبی
+                `;
+
+                if (pregnant) {
+                    baseText += `
+                        <br><br>
+                        <span style="background:#8e44ad;display:inline-block;padding:4px 14px;border-radius:30px;font-weight:700;color:#fff;">
+                            🤰 نکات ویژه پس از ROSC در بارداری:
+                        </span><br>
+                        • <strong>پوزیشن:</strong> بیمار را در تilt چپ نگه دارید<br>
+                        • <strong>مانیتورینگ جنین:</strong> در صورت امکان، مانیتورینگ ضربان قلب جنین انجام شود<br>
+                        • <strong>بررسی علت:</strong> آمبولی مایع آمنیوتیک، پره‌اکلامپسی، جداشدگی جفت<br>
+                        • <strong>سزارین:</strong> در صورت نیاز و طبق اندیکاسیون، انجام شود<br>
+                        • <strong>مشاوره:</strong> با تیم زنان و زایمان هماهنگ شود
+                    `;
+                }
+
+                return baseText;
+            }
+
+            // ===== علل برگشت‌پذیر =====
+            getReversibleCauses(pregnant, trauma) {
+                let baseHtml = `
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                        <div style="background:rgba(231,76,60,0.1);padding:10px 14px;border-radius:8px;border-right:3px solid #e74c3c;">
+                            <strong style="color:#e74c3c;">🔴 ۵ H — علل هیپوکسیک و متابولیک:</strong><br>
+                            • <strong>Hypovolemia</strong> (کاهش حجم خون) — مایعات IV<br>
+                            • <strong>Hypoxia</strong> (هیپوکسی) — اکسیژن ۱۰۰%<br>
+                            • <strong>Hydrogen ion</strong> (اسیدوز) — بیکربنات سدیم در pH < 7.1<br>
+                            • <strong>Hypo/Hyperkalemia</strong> (اختلال پتاسیم) — کلسیم/انسولین+گلوکز/بیکربنات<br>
+                            • <strong>Hypothermia</strong> (هیپوترمی) — گرم کردن فعال
+                        </div>
+                        <div style="background:rgba(52,152,219,0.1);padding:10px 14px;border-radius:8px;border-right:3px solid #3498db;">
+                            <strong style="color:#3498db;">🔵 ۵ T — علل مکانیکی و ترومبوتیک:</strong><br>
+                            • <strong>Tension pneumothorax</strong> (پنوموتوراکس تحت فشار) — تخلیه سوزنی<br>
+                            • <strong>Tamponade</strong> (تامپوناد قلبی) — پریکاردیوسنتز<br>
+                            • <strong>Toxins</strong> (مسمومیت‌ها) — پادزهر خاص<br>
+                            • <strong>Thrombosis</strong> (ترومبوز کرونری) — آنژیوگرافی اورژانس<br>
+                            • <strong>Thrombosis</strong> (ترومبوز ریوی) — ترومبولیتیک/آمبولکتومی
+                        </div>
+                    </div>
+                `;
+
+                if (pregnant) {
+                    baseHtml += `
+                        <div style="margin-top:8px;background:rgba(142,68,173,0.1);padding:8px 14px;border-radius:8px;border-right:3px solid #8e44ad;">
+                            <strong style="color:#8e44ad;">🤰 علل ویژه ایست قلبی در بارداری:</strong><br>
+                            • <strong>آمبولی مایع آمنیوتیک</strong> — درمان حمایتی، احتمالاً ECMO<br>
+                            • <strong>پره‌اکلامپسی/اکلامپسی</strong> — منیزیم سولفات، کنترل فشار خون<br>
+                            • <strong>جداشدگی جفت</strong> — سزارین اورژانس<br>
+                            • <strong>خونریزی پس از زایمان</strong> — مایعات، فرآورده‌های خونی، اتاق عمل<br>
+                            • <strong>کاردیومیوپاتی حاملگی</strong> — درمان نارسایی قلبی
+                        </div>
+                    `;
+                }
+
+                if (trauma) {
+                    baseHtml += `
+                        <div style="margin-top:8px;background:rgba(230,126,34,0.1);padding:8px 14px;border-radius:8px;border-right:3px solid #e67e22;">
+                            <strong style="color:#e67e22;">🚑 علل ویژه ایست قلبی ترومایی:</strong><br>
+                            • <strong>هیپوولمی شدید</strong> — کنترل خونریزی، مایعات، ترانسفیوژن<br>
+                            • <strong>پنوموتوراکس تحت فشار</strong> — تخلیه سوزنی/لوله قفسه سینه<br>
+                            • <strong>تامپوناد قلبی</strong> — پریکاردیوسنتز<br>
+                            • <strong>آسیب طحال/کبد</strong> — لاپاراتومی اورژانس<br>
+                            • <strong>آسیب مغزی شدید</strong> — مدیریت فشار داخل جمجمه
+                        </div>
+                    `;
+                }
+
+                baseHtml += `
+                    <div style="margin-top:8px;color:#ffd200;font-size:12px;">
+                        ➡️ در هر چرخه احیا، این علل را بررسی و درمان کنید
+                    </div>
+                `;
+
+                return baseHtml;
+            }
+
+            // ===== ملاحظات بارداری و تروما =====
+            getPregnancyTraumaNotes(pregnant, trauma) {
+                if (!pregnant && !trauma) return null;
+
+                let action = '';
+                let detail = '';
+
+                if (pregnant) {
+                    action = '🤰 ملاحظات ویژه بارداری';
+                    detail = `
+                        <span style="background:#8e44ad;display:inline-block;padding:4px 14px;border-radius:30px;font-weight:700;color:#fff;">
+                            🤰 بیمار باردار است — اقدامات ویژه:
+                        </span><br>
+                        • <strong>پوزیشن:</strong> تilt چپ رحمی (حداقل ۱۵-۳۰ درجه) برای جلوگیری از سندرم ورید اجوف تحتانی<br>
+                        • <strong>فشردگی قفسه سینه:</strong> ۲-۳ سانتی‌متر بالاتر از محل استاندارد<br>
+                        • <strong>لوله‌گذاری:</strong> لوله سایز ۶-۷ (به دلیل ادم راه هوایی)<br>
+                        • <strong>تهویه:</strong> ممکن است نیاز به تهویه بیشتر باشد (افزایش فشار داخل شکمی)<br>
+                        • <strong>دفیبریلاسیون:</strong> انرژی استاندارد — پدها در موقعیت قدامی-جانبی<br>
+                        • <strong>داروها:</strong> اپی‌نفرین و آمیودارون استاندارد — از ترومبولیتیک با احتیاط استفاده شود<br>
+                        • <strong>سزارین اورژانس:</strong> در صورت عدم پاسخ به احیا پس از ۴ دقیقه، سزارین در نظر گرفته شود<br>
+                        • <strong>هدف:</strong> نجات مادر = نجات جنین
+                    `;
+                }
+
+                if (trauma) {
+                    const traumaDetail = `
+                        <span style="background:#e67e22;display:inline-block;padding:4px 14px;border-radius:30px;font-weight:700;color:#fff;">
+                            🚑 بیمار ترومایی است — اقدامات ویژه:
+                        </span><br>
+                        • <strong>ABC:</strong> تأمین راه هوایی، کنترل گردن (C-spine)، تنفس، گردش خون<br>
+                        • <strong>خونریزی:</strong> کنترل خونریزی خارجی و داخلی<br>
+                        • <strong>مایعات:</strong> بولوس مایعات گرم (نرمال سالین/رینگر) در صورت هیپوتانسیون<br>
+                        • <strong>ترانسفیوژن:</strong> فرآورده‌های خونی (نسبت ۱:۱:۱) در خونریزی شدید<br>
+                        • <strong>پنوموتوراکس:</strong> تخلیه سوزنی یا لوله قفسه سینه در صورت نیاز<br>
+                        • <strong>تامپوناد:</strong> پریکاردیوسنتز در صورت مشکوک شدن<br>
+                        • <strong>اکستوبیشن:</strong> برای آسیب‌های نخاعی از مانورهای محافظ گردن استفاده شود<br>
+                        • <strong>انتقال:</strong> به مرکز تروما در اسرع وقت
+                    `;
+
+                    if (pregnant) {
+                        detail += '<br><br>' + traumaDetail;
+                    } else {
+                        detail = traumaDetail;
+                        action = '🚑 ملاحظات ویژه تروما';
+                    }
+                }
+
+                return { action, detail };
+            }
+
+            // ===== ملاحظات ویژه سنی =====
+            getFullSpecialText(category) {
+                const map = {
+                    "neonate": [
+                        "بررسی قند خون (هیپوگلیسمی شایع است)",
+                        "کنترل دمای بدن (هیپوترمی را جدی بگیرید)",
+                        "ارزیابی دقیق فشار خون",
+                        "استفاده از پدهای نوزادی برای دفیبریلاسیون",
+                        "کالیبره کردن دوز داروها بر اساس وزن دقیق (میلی‌گرم بر کیلوگرم)",
+                        "بررسی وضعیت مایع آمنیوتیک و مکونیوم"
+                    ],
+                    "child": [
+                        "بررسی علل برگشت‌پذیر (Hs و Ts) به ویژه هیپوکسی",
+                        "استفاده از پدهای دفیبریلاتور کودکان (تا ۸ سال)",
+                        "کالیبره کردن دوز دارو بر اساس وزن دقیق",
+                        "توجه به ترومای احتمالی (آسیب‌های ناشی از سقوط)",
+                        "استفاده از لوله‌های اندوتراکئال سایز مناسب",
+                        "بررسی خفگی (غرق‌شدگی، جسم خارجی)"
+                    ],
+                    "adolescent": [
+                        "استفاده از پدهای بزرگسالان (اگر وزن بیشتر از ۲۵ کیلوگرم)",
+                        "بررسی مصرف مواد مخدر یا الکل (علت شایع ایست)",
+                        "توجه به آسیب‌های تروماتیک (تصادفات رانندگی)",
+                        "بررسی بیماری‌های مادرزادی قلبی",
+                        "توجه به مسائل روانپزشکی و خودکشی",
+                        "بررسی اختلالات خوردن (بی‌اشتهایی عصبی)"
+                    ],
+                    "adult": [
+                        "بررسی بیماری‌های زمینه‌ای (بیماری عروق کرونر، نارسایی قلبی، بیماری انسدادی مزمن ریه)",
+                        "توجه به داروهای ضد انعقاد (خطر خونریزی)",
+                        "ارزیابی احتمال سکته قلبی (STEMI/NSTEMI)",
+                        "بررسی ریسک فاکتورهای قلبی-عروقی",
+                        "توجه به سابقه دیابت و کنترل قند خون",
+                        "بررسی فشار خون و درمان هایپوتانسیون"
+                    ],
+                    "elderly": [
+                        "احتمال شکستگی دنده در CPR (با احتیاط اما قاطع)",
+                        "بررسی پوکی استخوان و خطر شکستگی استرنوم",
+                        "توجه به داروهای متعدد مصرفی (پلی فارماسی)",
+                        "بررسی اختلالات کلیوی و الکترولیت‌ها",
+                        "احتمال ایست قلبی به دلیل هیپوکسی یا سپسیس",
+                        "بررسی دمانس و توانایی تصمیم‌گیری"
+                    ]
+                };
+                return map[category] || [
+                    "ارزیابی کامل بالینی",
+                    "بررسی علل برگشت‌پذیر",
+                    "مانیتورینگ دقیق علائم حیاتی"
+                ];
+            }
+        }
+
+        // ================================================================
+        // ۶. اتصال به دکمه با اعتبارسنجی کامل
+        // ================================================================
+        document.getElementById("runBtn").addEventListener("click", function() {
+            // محدودیت نرخ
+            const now = Date.now();
+            if (now - lastRunTime < MIN_INTERVAL) {
+                alert("⏳ لطفاً کمی صبر کنید و دوباره تلاش کنید.");
+                return;
+            }
+            lastRunTime = now;
+
+            try {
+                // دریافت و پاک‌سازی ورودی‌ها
+                const age = sanitizeInput(document.getElementById("age").value);
+                const weight = sanitizeInput(document.getElementById("weight").value);
+                const gender = sanitizeInput(document.getElementById("gender").value);
+                const pregnant = sanitizeInput(document.getElementById("pregnant").value);
+                const trauma = sanitizeInput(document.getElementById("trauma").value);
+                const rhythm = sanitizeInput(document.getElementById("rhythm").value);
+                const pulse = sanitizeInput(document.getElementById("pulse").value);
+                const breath = sanitizeInput(document.getElementById("breath").value);
+                const gcs = sanitizeInput(document.getElementById("gcs").value);
+                const sbp = sanitizeInput(document.getElementById("sbp").value);
+                const dbp = sanitizeInput(document.getElementById("dbp").value);
+                const hr = sanitizeInput(document.getElementById("hr").value);
+                const temp = sanitizeInput(document.getElementById("temp").value);
+
+                // اعتبارسنجی عددی
+                if (!age || !weight || parseFloat(age) < 0 || parseFloat(weight) < 0) {
+                    document.getElementById("resultBox").innerHTML = `
+                        <div class="error-box">
+                            ❌ لطفاً سن و وزن معتبر وارد کنید.
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (parseFloat(age) > 120) {
+                    document.getElementById("resultBox").innerHTML = `
+                        <div class="error-box">
+                            ❌ سن وارد شده نامعتبر است (حداکثر ۱۲۰ سال).
+                        </div>
+                    `;
+                    return;
+                }
+
+                const gcsNum = parseInt(gcs);
+                if (isNaN(gcsNum) || gcsNum < 3 || gcsNum > 15) {
+                    document.getElementById("resultBox").innerHTML = `
+                        <div class="error-box">
+                            ❌ نمره GCS باید بین ۳ تا ۱۵ باشد.
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (gender === 'male' && pregnant === 'true') {
+                    document.getElementById("resultBox").innerHTML = `
+                        <div class="error-box">
+                            ❌ بیمار مرد است — گزینه بارداری غیرفعال است.
+                        </div>
+                    `;
+                    return;
+                }
+
+                // اجرای الگوریتم
+                const algo = new CardiacArrestAlgorithm();
+                const output = algo.assessPatient(
+                    age, weight, gender, pregnant, trauma, rhythm,
+                    pulse, breath, gcs, sbp, dbp, hr, temp
+                );
+                document.getElementById("resultBox").innerHTML = output;
+
+            } catch (error) {
+                console.error('❌ خطا در اجرای الگوریتم:', error);
+                document.getElementById("resultBox").innerHTML = `
+                    <div class="error-box">
+                        ❌ خطا در اجرای الگوریتم: ${sanitizeInput(error.message)}
+                    </div>
+                `;
+            }
+        });
+
+        // ================================================================
+        // ۷. محافظت از کنسول
+        // ================================================================
+        console.log('🔒 محیط امن فعال است - تمام داده‌ها محلی پردازش می‌شوند.');
+        console.log('📋 نسخه: AHA 2025 v4.0 - با بالاترین سطح امنیت');
+
+        // ================================================================
+        // ۸. اجرای خودکار با سناریوی پیش‌فرض
+        // ================================================================
+        window.addEventListener("load", function() {
+            document.getElementById("pulse").value = "false";
+            document.getElementById("breath").value = "absent";
+            document.getElementById("gcs").value = "3";
+            document.getElementById("sbp").value = "";
+            document.getElementById("dbp").value = "";
+            document.getElementById("hr").value = "0";
+            document.getElementById("rhythm").value = "VF";
+            document.getElementById("age").value = "45";
+            document.getElementById("weight").value = "70";
+            document.getElementById("temp").value = "36.5";
+            document.getElementById("gender").value = "male";
+            document.getElementById("pregnant").value = "false";
+            document.getElementById("trauma").value = "false";
+
+            document.getElementById("runBtn").click();
+        });
+    </script>
+
+</body>
+</html>
